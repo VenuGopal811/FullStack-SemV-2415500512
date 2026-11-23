@@ -1,17 +1,23 @@
-class Student{
-  #r_no
-  constructor(name) {
-    this.name = name;
-  }
-  getRollNo() {
-    return this.#r_no;
-  }
-  setRollNo(r_no) {
-    this.#r_no = r_no;
-  }
+async function getUserID(){
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      return resolve(1);
+    }, 1000);
+  });
 }
 
-let s1 = new Student("John");
-console.log(s1.name); // John
-s1.setRollNo(101);
-console.log(s1.getRollNo()); // 101
+async function getUserDetails(id){
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      return resolve({ id: id, name: 'John Doe' });
+    }, 1000);
+  });
+}
+
+async function test(){
+  let id = await getUserID();
+  let userDetails = await getUserDetails(id);
+  console.log(userDetails);
+}
+
+test();
