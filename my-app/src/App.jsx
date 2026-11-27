@@ -1,22 +1,13 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import './App.css'
-
+import Button from './countBtn'
 function App() {
-  const [count, setCount] = useState(0)
-
+  
   return (
     <>
       <section id="center">
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
+      <Button />
+      <Button />
+      <Button />
       </section>
     </>
   )
